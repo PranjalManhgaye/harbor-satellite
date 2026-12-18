@@ -3,6 +3,7 @@ package events
 import (
 	"crypto/tls"
 	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
 
@@ -89,5 +90,25 @@ func TestCreateHTTPClient_CAFileOnlyTriggersLoad(t *testing.T) {
 	_, err := createHTTPClient(tlsCfg, false)
 	if err == nil {
 		t.Fatal("expected error for nonexistent CA file, got nil")
+	}
+}
+
+func TestCreateHTTPClient_SkipVerifyOnly(t *testing.T) {
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer server.Close()
+
+	client, err := createHTTPClient(config.TLSConfig{SkipVerify: true}, false)
+	if err != nil {
+		t.Fatalf("createHTTPClient() error = %v", err)
+	}
+	response, err := client.Get(server.URL)
+	if err != nil {
+		t.Fatalf("request with skip_verify failed: %v", err)
+	}
+	response.Body.Close()
+	if response.StatusCode != http.StatusNoContent {
+		t.Fatalf("status = %d", response.StatusCode)
 	}
 }
