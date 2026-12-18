@@ -195,7 +195,7 @@ Satellite (each also has a CLI flag, see Satellite CLI Flags): TOKEN, GROUND_CON
 
 Ground Control:
 - Harbor: HARBOR_URL, HARBOR_USERNAME, HARBOR_PASSWORD, ROBOT_DURATION_DAYS (30), SKIP_HARBOR_HEALTH_CHECK (false, testing only)
-- Database: DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD (sslmode=disable)
+- Database: DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, DB_SSLMODE (default disable)
 - Server and auth: PORT (8080), ADMIN_PASSWORD (bootstraps `admin`), SESSION_DURATION (24h), LOCKOUT_DURATION (5m), STALE_THRESHOLD (1h, currently unused)
 - Password policy: PASSWORD_MIN_LENGTH (8), PASSWORD_MAX_LENGTH (128), PASSWORD_REQUIRE_UPPERCASE/LOWERCASE/NUMBER (true), PASSWORD_REQUIRE_SPECIAL (false)
 - TLS: TLS_CERT_FILE, TLS_KEY_FILE (both set enables HTTPS), TLS_CA_FILE (enables client cert verification)

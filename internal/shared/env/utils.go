@@ -9,14 +9,25 @@ import (
 )
 
 func (d Database) URL() string {
+	query := url.Values{}
+	query.Set("sslmode", d.postgresSSLMode())
 	u := url.URL{
 		Scheme:   "postgres",
 		User:     url.UserPassword(d.Username, d.Password),
 		Host:     net.JoinHostPort(d.Host, d.Port),
 		Path:     "/" + d.Database,
-		RawQuery: "sslmode=disable",
+		RawQuery: query.Encode(),
 	}
 	return u.String()
+}
+
+func (d Database) postgresSSLMode() string {
+	switch d.SSLMode {
+	case "disable", "allow", "prefer", "require", "verify-ca", "verify-full":
+		return d.SSLMode
+	default:
+		return "disable"
+	}
 }
 
 func (h Harbor) Validate() error {

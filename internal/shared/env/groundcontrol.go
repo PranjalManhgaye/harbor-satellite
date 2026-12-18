@@ -23,6 +23,7 @@ type Database struct {
 	Username string `env:"USERNAME"`
 	Port     string `env:"PORT"`
 	Host     string `env:"HOST"`
+	SSLMode  string `env:"SSLMODE"  envDefault:"disable"`
 }
 
 type Harbor struct {

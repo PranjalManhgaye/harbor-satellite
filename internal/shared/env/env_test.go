@@ -1,6 +1,7 @@
 package env
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -150,5 +151,28 @@ func TestLoadSatelliteRejectsInvalidProxyMode(t *testing.T) {
 	t.Setenv("PROXY_MODE", "cache")
 	if err := LoadSatellite(); err == nil {
 		t.Fatal("LoadSatellite() accepted an invalid proxy mode")
+	}
+}
+
+func TestDatabaseURLUsesSSLMode(t *testing.T) {
+	db := Database{
+		Host:     "db.example",
+		Port:     "5432",
+		Username: "harbor",
+		Password: "s3cret",
+		Database: "groundcontrol",
+		SSLMode:  "require",
+	}
+	got := db.URL()
+	if !strings.Contains(got, "sslmode=require") {
+		t.Fatalf("URL() = %s, want sslmode=require", got)
+	}
+
+	db.SSLMode = "disable&sslrootcert=/tmp/ca"
+	if strings.Contains(db.URL(), "sslrootcert") {
+		t.Fatalf("URL() kept an sslmode value outside the allow list: %s", db.URL())
+	}
+	if !strings.Contains(db.URL(), "sslmode=disable") {
+		t.Fatalf("URL() = %s, want sslmode=disable for an unknown mode", db.URL())
 	}
 }
