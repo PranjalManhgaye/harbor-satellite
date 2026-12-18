@@ -64,13 +64,15 @@ func describeEndpoint(requestPath string) endpointDescriptor {
 		return describeUploadStart(parent, endpoint)
 	case "list":
 		// /v2/<name>/tags/list: end-8a, end-8b
+		// "list" is also a valid tag, blob digest name, or referrers reference.
 		repository, keyword, ok := cutLastSegment(parent)
 		if ok && keyword == "tags" {
 			endpoint.keywords.tags = true
 			endpoint.keywords.list = true
 			endpoint.repository = repository
+			return endpoint
 		}
-		return endpoint
+		return describeValueEndpoint(parent, last, endpoint)
 	default:
 		return describeValueEndpoint(parent, last, endpoint)
 	}
